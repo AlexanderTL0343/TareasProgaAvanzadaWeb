@@ -1,0 +1,52 @@
+## Archivos temporales y de usuario de Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Carpetas de compilación
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+## Archivos de configuración generados
+*.log
+*.tlog
+*.cache
+*.dbmdl
+*.bak
+*.backup
+*.tmp
+*.temp
+
+## Configuraciones específicas de IDE
+*.vscode/
+*.idea/
+
+## Archivos de publicación o paquetes
+*.publish.xml
+*.pubxml
+*.pubxml.user
+*.pfx
+*.snk
+*.psess
+*.vsp
+*.vspx
+*.vspscc
+*.vssscc
+
+## Archivos del sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Archivos de dependencias locales
+node_modules/
+packages/
