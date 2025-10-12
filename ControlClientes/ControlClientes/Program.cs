@@ -1,7 +1,15 @@
+using ControlClientes.Abstracciones.DataAccess.Usuario;
+using ControlClientes.Abstracciones.LogicaNegocio.Usuario;
+using ControlClientes.DA.Repositorios;
+using ControlClientes.LN.Usuarios;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IClienteLN, ClienteLN>();
+builder.Services.AddScoped<IClienteDA, ClienteRepositorio>();
+
 
 var app = builder.Build();
 

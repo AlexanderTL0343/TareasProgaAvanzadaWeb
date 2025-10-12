@@ -6,4 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ControlClientes.Abstracciones\ControlClientes.Abstracciones.csproj" />
+    <ProjectReference Include="..\ControlClientes.LN\ControlClientes.LN.csproj" />
+  </ItemGroup>
+
 </Project>

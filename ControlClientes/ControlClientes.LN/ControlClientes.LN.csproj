@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ControlClientes.Abstracciones\ControlClientes.Abstracciones.csproj" />
+    <ProjectReference Include="..\ControlClientes.DA\ControlClientes.DA.csproj" />
+  </ItemGroup>
+
 </Project>
