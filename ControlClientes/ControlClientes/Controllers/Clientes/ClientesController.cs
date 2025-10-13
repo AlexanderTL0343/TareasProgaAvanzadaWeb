@@ -1,6 +1,8 @@
 ﻿using ControlClientes.Abstracciones.LogicaNegocio.Usuario;
+using ControlClientes.Abstracciones.ModelosDTO;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace ControlClientes.Controllers.Clientes
 {
@@ -39,16 +41,25 @@ namespace ControlClientes.Controllers.Clientes
         // POST: ClientesController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(ClienteDTO cliente)
         {
-            try
+            if (!ModelState.IsValid)
             {
-                return RedirectToAction(nameof(Index));
+                // Si el modelo no es válido, regresa la vista con los errores de validación
+                return View(cliente);
             }
-            catch
+
+            var respuesta = await _clienteLN.AgregarClienteAsync(cliente);
+
+            if (respuesta.EsError)
             {
-                return View();
+                // Si hay error en la lógica de negocio, muestra el mensaje
+                ModelState.AddModelError(string.Empty, respuesta.Mensaje);
+                return View(cliente);
             }
+
+            // Si todo está correcto, redirige al listado
+            return RedirectToAction(nameof(ListadoClientes));
         }
 
         // GET: ClientesController/Edit/5
