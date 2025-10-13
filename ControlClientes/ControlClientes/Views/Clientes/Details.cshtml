@@ -1,0 +1,14 @@
+﻿@model ControlClientes.Abstracciones.ModelosDTO.ClienteDTO
+
+<h2>Detalle del Cliente</h2>
+
+<p><strong>Cédula:</strong> @Model.Cedula</p>
+<p><strong>Nombre:</strong> @Model.Nombre</p>
+<p><strong>Primer Apellido:</strong> @Model.PrimerApellido</p>
+<p><strong>Segundo Apellido:</strong> @Model.SegundoApellido</p>
+<p><strong>Edad:</strong> @Model.Edad</p>
+<p><strong>Teléfono:</strong> @Model.Telefono</p>
+<p><strong>Fecha Creación:</strong> @Model.FechaCreacion</p>
+
+
+<a asp-action="ListadoClientes" class="btn btn-secondary">Volver al listado</a>

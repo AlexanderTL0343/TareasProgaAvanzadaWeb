@@ -25,12 +25,25 @@ namespace ControlClientes.Controllers.Clientes
         }
 
         #region Pendiente
-        
-        // GET: ClientesController/Details/5
-        public ActionResult Details(int id)
+
+        // GET: ClientesController/Details/115678234
+        public async Task<IActionResult> Details(string id)
         {
-            return View();
+            if (string.IsNullOrEmpty(id))
+                return NotFound();
+
+            // Obtenemos todos los clientes (quemados)
+            var clientes = await _clienteLN.ObtenerUsuariosAsync();
+
+            // Buscamos el cliente por cédula
+            var cliente = clientes.FirstOrDefault(c => c.Cedula == id);
+
+            if (cliente == null)
+                return NotFound();
+
+            return View(cliente);
         }
+
 
         // GET: ClientesController/Create
         public ActionResult Create()
