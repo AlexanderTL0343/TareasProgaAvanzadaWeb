@@ -7,5 +7,7 @@ namespace ControlClientes.Abstracciones.LogicaNegocio.Usuario
     {
         Task<List<ClienteDTO>> ObtenerUsuariosAsync();
 
+        Task<CustomResponse<ClienteDTO>> AgregarClienteAsync(ClienteDTO cliente);
+
     }
 }

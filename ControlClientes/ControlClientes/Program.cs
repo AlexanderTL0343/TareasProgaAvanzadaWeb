@@ -1,7 +1,9 @@
 using ControlClientes.Abstracciones.DataAccess.Usuario;
 using ControlClientes.Abstracciones.LogicaNegocio.Usuario;
 using ControlClientes.DA.Repositorios;
+using ControlClientes.LN.Mapeos;
 using ControlClientes.LN.Usuarios;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IClienteLN, ClienteLN>();
 builder.Services.AddScoped<IClienteDA, ClienteRepositorio>();
+
+builder.Services.AddSingleton<IClienteDA, ClienteRepositorio>();
+builder.Services.AddSingleton<IClienteLN, ClienteLN>();
+
+builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 
 
 var app = builder.Build();
@@ -31,5 +38,10 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Clientes}/{action=ListadoClientes}/{id?}");
 
 app.Run();

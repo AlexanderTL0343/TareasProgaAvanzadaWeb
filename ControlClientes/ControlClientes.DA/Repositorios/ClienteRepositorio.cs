@@ -7,7 +7,7 @@ namespace ControlClientes.DA.Repositorios
     public class ClienteRepositorio : IClienteDA
     {
         #region DatosQuemados
-        private List<ClienteDA> clientes = new List<ClienteDA>() 
+        private  List<ClienteDA> clientes = new List<ClienteDA>() 
         {
             new ClienteDA
             {
@@ -40,6 +40,10 @@ namespace ControlClientes.DA.Repositorios
                 FechaCreacion = DateTime.Now
             }
         };
+
+       
+
+
         #endregion
 
         #region Metodos
@@ -62,6 +66,34 @@ namespace ControlClientes.DA.Repositorios
             }
             return listaDTO;
         }
+
+
+
+        public async Task<bool> AgregarClienteAsync(ClienteDTO cliente)
+        {
+            // Validar que el cliente no exista ya por cédula
+            if (clientes.Any(c => c.Cedula == cliente.Cedula))
+            {
+                return true;
+            }
+
+            // Mapear ClienteDTO a ClienteDA
+            var nuevoCliente = new ClienteDA
+            {
+                Cedula = cliente.Cedula,
+                Nombre = cliente.Nombre,
+                PrimerApellido = cliente.PrimerApellido,
+                SegundoApellido = cliente.SegundoApellido,
+                Edad = cliente.Edad,
+                Telefono = cliente.Telefono,
+                FechaCreacion = DateTime.Now
+            };
+
+            clientes.Add(nuevoCliente);
+            return true;
+        }
+
+
         #endregion
     }
 }

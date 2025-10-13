@@ -23,7 +23,7 @@ namespace ControlClientes.Controllers.Clientes
         }
 
         #region Pendiente
-        /*
+        
         // GET: ClientesController/Details/5
         public ActionResult Details(int id)
         {
@@ -91,7 +91,7 @@ namespace ControlClientes.Controllers.Clientes
             {
                 return View();
             }
-        }*/
+        }
         #endregion
     }
 }

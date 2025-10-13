@@ -5,7 +5,10 @@ namespace ControlClientes.Abstracciones.DataAccess.Usuario
 {
     public interface IClienteDA
     {
-        Task<List<ClienteDTO>> ObtenerClientesAsync(); 
+        Task<List<ClienteDTO>> ObtenerClientesAsync();
+
+        Task <bool> AgregarClienteAsync(ClienteDTO cliente);
+        
         
     }
 }
