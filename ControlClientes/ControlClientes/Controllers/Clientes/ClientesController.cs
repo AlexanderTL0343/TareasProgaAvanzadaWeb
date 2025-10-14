@@ -1,4 +1,5 @@
-﻿using ControlClientes.Abstracciones.LogicaNegocio.Usuario;
+﻿using ControlClientes.Abstracciones.DataAccess.Usuario;
+using ControlClientes.Abstracciones.LogicaNegocio.Usuario;
 using ControlClientes.Abstracciones.ModelosDTO;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -11,10 +12,16 @@ namespace ControlClientes.Controllers.Clientes
 
         private readonly IClienteLN _clienteLN;
 
+        private readonly IClienteDA _clienteDA;
 
-        public ClientesController(IClienteLN clienteLN)
+        private readonly ILogger<ClientesController> _logger;
+
+
+        public ClientesController(ILogger<ClientesController> logger, IClienteLN clienteLN, IClienteDA clienteDA)
         {
             _clienteLN = clienteLN;
+            _clienteDA = clienteDA;
+            _logger = logger;
         }
         //-------------------------------
 
@@ -75,46 +82,64 @@ namespace ControlClientes.Controllers.Clientes
             return RedirectToAction(nameof(ListadoClientes));
         }
 
-        // GET: ClientesController/Edit/5
-        public ActionResult Edit(int id)
+        //GET: ClientesController/Edit/5
+        public async Task<ActionResult> Edit(string cedula)
         {
-            return View();
+            var respuesta = await _clienteLN.ObtenerClientePorIdAsync(cedula);
+      
+            if (respuesta.EsError)
+            {
+                return NotFound();
+            }
+            return View(respuesta.Data);
         }
 
         // POST: ClientesController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<ActionResult> Edit(string cedula, ClienteDTO clienteDTO)
         {
-            try
+            if (cedula != clienteDTO.Cedula)
             {
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch
+            if (ModelState.IsValid)
             {
-                return View();
+                var respuesta = await _clienteLN.ActualizarClienteAsync(clienteDTO);
+                if (!respuesta.EsError)
+                {
+                    return RedirectToAction(nameof(ListadoClientes));
+                }
+                ModelState.AddModelError(string.Empty, respuesta.Mensaje);
             }
+            return RedirectToAction(nameof(ListadoClientes));
         }
 
         // GET: ClientesController/Delete/5
-        public ActionResult Delete(int id)
+
+        public async Task<ActionResult> Delete(string cedula)
         {
-            return View();
+           var respuesta = await _clienteLN.ObtenerClientePorIdAsync(cedula);
+            if (respuesta.EsError)
+            {
+                return NotFound();
+            }
+            return View(respuesta.Data);
         }
 
         // POST: ClientesController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public async Task<IActionResult> Deletec(string cedula)
         {
-            try
+            var respuesta = await _clienteLN.EliminarClienteAsync(cedula);
+            if (!respuesta.EsError)
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(ListadoClientes));
             }
-            catch
-            {
-                return View();
-            }
+            ModelState.AddModelError(string.Empty, respuesta.Mensaje);
+            return View("Delete",respuesta.Data);
+
         }
         #endregion
     }

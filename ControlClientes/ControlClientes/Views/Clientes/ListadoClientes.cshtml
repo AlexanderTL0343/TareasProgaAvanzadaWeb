@@ -38,13 +38,13 @@
                                 <td>@Html.DisplayFor(modelItem => item.Edad)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
                                 <td>
-                                    <a asp-action="Edit" asp-route-id="@item.Cedula" class="btn btn-sm btn-primary me-1">
+                                    <a asp-action="Edit" asp-route-cedula="@item.Cedula" class="btn btn-sm btn-primary me-1">
                                         <i class="bi bi-pencil-square"></i> Editar
                                     </a>
                                     <a asp-action="Details" asp-route-id="@item.Cedula" class="btn btn-sm btn-info me-1 text-white">
                                         <i class="bi bi-eye"></i> Ver
                                     </a>
-                                    <a asp-action="Delete" asp-route-id="@item.Cedula" class="btn btn-sm btn-danger">
+                                    <a asp-action="Delete" asp-route-cedula="@item.Cedula" class="btn btn-sm btn-danger">
                                         <i class="bi bi-trash"></i> Eliminar
                                     </a>
                                 </td>

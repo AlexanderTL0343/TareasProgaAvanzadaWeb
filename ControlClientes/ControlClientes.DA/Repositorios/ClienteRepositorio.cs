@@ -78,7 +78,7 @@ namespace ControlClientes.DA.Repositorios
             }
 
             // Mapear ClienteDTO a ClienteDA
-            var nuevoCliente = new ClienteDA
+            ClienteDA nuevoCliente = new ClienteDA
             {
                 Cedula = cliente.Cedula,
                 Nombre = cliente.Nombre,
@@ -93,7 +93,57 @@ namespace ControlClientes.DA.Repositorios
             return true;
         }
 
+        public async Task<bool> ActualizarClienteAsync(ClienteDTO cliente)
+        {
+            ClienteDA clienteExistente = clientes.FirstOrDefault(c => c.Cedula == cliente.Cedula);
+            if (clienteExistente == null)
+            {
+                return false; // Cliente no encontrado
+            }
+            clienteExistente.Nombre = cliente.Nombre;
+            clienteExistente.PrimerApellido = cliente.PrimerApellido;
+            clienteExistente.SegundoApellido = cliente.SegundoApellido;
+            clienteExistente.Edad = cliente.Edad;
+            clienteExistente.Telefono = cliente.Telefono;
+            
 
+
+            return true;
+
+
+        }
+
+
+        public async Task<bool> EliminarClienteAsync(string cedula)
+        {
+            var cliente = clientes.FirstOrDefault(c => c.Cedula.Equals(cedula));
+            if (cliente != null)
+            {
+                clientes.Remove(cliente);
+                return true;
+            }
+            return false;
+
+        }
+
+        public async Task<ClienteDTO> ObtenerClientesPorIdAsync(string cedula)
+        {
+            var cliente = clientes.FirstOrDefault(c => c.Cedula == cedula);
+
+            if (cliente == null)
+                return null; // o lanza una excepción controlada si prefieres
+
+            return new ClienteDTO
+            {
+                Cedula = cliente.Cedula,
+                Nombre = cliente.Nombre,
+                PrimerApellido = cliente.PrimerApellido,
+                SegundoApellido = cliente.SegundoApellido,
+                Edad = cliente.Edad,
+                Telefono = cliente.Telefono,
+                FechaCreacion = cliente.FechaCreacion
+            };
+        }
         #endregion
     }
 }

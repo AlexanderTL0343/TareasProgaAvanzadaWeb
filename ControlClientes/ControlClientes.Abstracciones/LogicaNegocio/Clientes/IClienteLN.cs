@@ -9,5 +9,11 @@ namespace ControlClientes.Abstracciones.LogicaNegocio.Usuario
 
         Task<CustomResponse<ClienteDTO>> AgregarClienteAsync(ClienteDTO cliente);
 
+        Task<CustomResponse<ClienteDTO>> ActualizarClienteAsync(ClienteDTO cliente);
+
+        Task<CustomResponse<ClienteDTO>> EliminarClienteAsync(string cedula);
+
+        Task<CustomResponse<ClienteDTO>> ObtenerClientePorIdAsync(string cedula);
+
     }
 }
